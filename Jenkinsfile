@@ -16,7 +16,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/<your-github-username>/<your-repo-name>.git'
+                    url: 'https://github.com/BeAsTDrAgOn/second-IA.git'
             }
         }
 
