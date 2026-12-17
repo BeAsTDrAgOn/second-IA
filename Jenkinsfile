@@ -8,7 +8,7 @@ pipeline {
 
     environment {
         DOCKERHUB_USERNAME = 'yashwanthn26'
-        IMAGE_NAME         = "${DOCKERHUB_USERNAME}/second-IA"
+        IMAGE_NAME         = "${DOCKERHUB_USERNAME}/second-ia"
         SONAR_PROJECT      = 'second-IA'
     }
 
