@@ -3,12 +3,12 @@ pipeline {
 
     tools {
         maven 'Maven-3'
-        jdk 'JDK-17'
+        jdk 'JDK-25'
     }
 
     environment {
-        DOCKERHUB_USERNAME = '<your-dockerhub-username>'
-        IMAGE_NAME       = "$yashwanthn26/second-IA"
+        DOCKERHUB_USERNAME = 'yashwanthn26'
+        IMAGE_NAME       = "${DOCKERHUB_USERNAME}/second-IA"
         SONAR_PROJECT    = 'second-IA'
     }
 
@@ -16,7 +16,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/<your-github-username>/shape-calculator-pipeline.git'
+                    url: 'https://github.com/<your-github-username>/<your-repo-name>.git'
             }
         }
 
@@ -32,7 +32,7 @@ pipeline {
                     sh """
                         mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
                           -Dsonar.projectKey=${SONAR_PROJECT} \
-                          -Dsonar.projectName="Shape Calculator" \
+                          -Dsonar.projectName="${SONAR_PROJECT}" \
                           -Dsonar.host.url=${SONAR_HOST_URL} \
                           -Dsonar.token=${SONAR_AUTH_TOKEN}
                     """
